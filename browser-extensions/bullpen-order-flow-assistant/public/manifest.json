@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Bullpen Order Flow Assistant",
+  "description": "Liquidity and order-flow assistant for Bullpen market pages that supports one-click trading.",
+  "version": "0.1.0",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://bullpen.fi/*",
+    "https://*.bullpen.fi/*",
+    "https://polymarket.com/*",
+    "https://*.polymarket.com/*",
+    "http://127.0.0.1:44144/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://bullpen.fi/*",
+        "https://*.bullpen.fi/*",
+        "https://polymarket.com/*",
+        "https://*.polymarket.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["dashboard.html", "dashboard.js", "assets/*"],
+      "matches": [
+        "https://bullpen.fi/*",
+        "https://*.bullpen.fi/*",
+        "https://polymarket.com/*",
+        "https://*.polymarket.com/*"
+      ]
+    }
+  ]
+}
